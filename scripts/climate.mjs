@@ -65,10 +65,23 @@ function yearly ({ time, precipitation_sum: p }) {
   return [...years.values()]
 }
 
+function monthly ({ time, precipitation_sum: p }) {
+  const months = Array.from({ length: 12 }, () => ({ mm: 0, rainy: 0 }))
+  time.forEach((d, i) => {
+    const month = months[Number(d.slice(5, 7)) - 1]
+    const v = p[i] ?? 0
+    month.mm += v
+    if (v >= RAIN_DAY_MM) month.rainy++
+  })
+  const perYear = total => Number((total / (TO - FROM + 1)).toFixed(1))
+  return months.map(({ mm, rainy }) => ({ avgMm: perYear(mm), avgRainyDays: perYear(rainy) }))
+}
+
 const results = []
 for (const city of CITIES) {
   console.log(city.name)
-  results.push({ city, years: yearly(await daily(city)) })
+  const days = await daily(city)
+  results.push({ city, years: yearly(days), days })
 }
 
 const london = results[0].years
@@ -81,7 +94,8 @@ const data = {
     avgMm: Math.round(mean(years.map(y => y.mm))),
     avgDryDays: Math.round(mean(years.map(y => y.dry))),
     yearsWetterThanLondon: years.filter((y, i) => y.mm > london[i].mm).length
-  }))
+  })),
+  londonMonths: monthly(results[0].days)
 }
 
 await mkdir(new URL('.', OUT), { recursive: true })

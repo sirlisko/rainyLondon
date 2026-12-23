@@ -19,6 +19,18 @@ it('rains roughly one day in three', () => {
   expect(Math.round(365 / rainyDays(london))).toBe(3)
 })
 
+it('has no rainy season in London', () => {
+  const days = climate.londonMonths.map(m => m.avgRainyDays)
+  expect(days).toHaveLength(12)
+  expect(Math.max(...days) / Math.min(...days)).toBeLessThan(1.5)
+})
+
+it('has months that add up to the year', () => {
+  const sum = (key: 'avgMm' | 'avgRainyDays'): number => climate.londonMonths.reduce((total, m) => total + m[key], 0)
+  expect(Math.abs(sum('avgMm') - london.avgMm)).toBeLessThan(2)
+  expect(Math.abs(sum('avgRainyDays') - rainyDays(london))).toBeLessThan(2)
+})
+
 it('fills every token on every page', () => {
   for (const html of [prerender(homeEn, 'en'), prerender(factsEn, 'en'), prerender(homeIt, 'it'), prerender(factsIt, 'it')]) {
     expect(html).not.toContain('{{')
@@ -26,11 +38,11 @@ it('fills every token on every page', () => {
   }
 })
 
-it('writes the ranking and the table in the language of the page', () => {
+it('writes the ranking and the tables in the language of the page', () => {
   expect(prerender(homeEn, 'en')).toContain('London gets less rain than Rome, New York and Sydney.')
   expect(prerender(homeIt, 'it')).toContain('A Londra cade meno pioggia che a Roma, New York e Sydney.')
-  expect(prerender(factsEn, 'en')).toContain('<th scope="row">Rome</th>')
-  expect(prerender(factsIt, 'it')).toContain('<th scope="row">Roma</th>')
+  expect(prerender(factsEn, 'en')).toContain('<th scope="row">October</th>')
+  expect(prerender(factsIt, 'it')).toContain('<th scope="row">Ottobre</th>')
 })
 
 it('rejects a token it does not know', () => {

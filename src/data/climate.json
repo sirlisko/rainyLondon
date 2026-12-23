@@ -83,5 +83,55 @@
       "avgDryDays": 234,
       "yearsWetterThanLondon": 30
     }
+  ],
+  "londonMonths": [
+    {
+      "avgMm": 56.8,
+      "avgRainyDays": 11.1
+    },
+    {
+      "avgMm": 49.8,
+      "avgRainyDays": 10.3
+    },
+    {
+      "avgMm": 45,
+      "avgRainyDays": 10.5
+    },
+    {
+      "avgMm": 46.1,
+      "avgRainyDays": 10.5
+    },
+    {
+      "avgMm": 54.7,
+      "avgRainyDays": 10.8
+    },
+    {
+      "avgMm": 58.1,
+      "avgRainyDays": 10.4
+    },
+    {
+      "avgMm": 58.4,
+      "avgRainyDays": 10.7
+    },
+    {
+      "avgMm": 60.6,
+      "avgRainyDays": 10.3
+    },
+    {
+      "avgMm": 49.1,
+      "avgRainyDays": 9
+    },
+    {
+      "avgMm": 66.8,
+      "avgRainyDays": 12.2
+    },
+    {
+      "avgMm": 66.8,
+      "avgRainyDays": 11.5
+    },
+    {
+      "avgMm": 59.1,
+      "avgRainyDays": 11.3
+    }
   ]
 }

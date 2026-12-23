@@ -25,7 +25,7 @@ All weather data comes from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), n
 
 - current conditions from the Forecast API
 - the last 365 days of daily precipitation from the Historical Weather API (ERA5, which lags about 5 days behind)
-- 1996–2025 yearly averages for ten cities, from the same API. These never change, so they're stored in `src/data/climate.json` rather than fetched by visitors; a GitHub Action (`.github/workflows/climate.yml`) regenerates it every 10 January and opens a PR, or run `npm run climate` by hand. It waits out Open-Meteo's rate limits, since multi-year requests count as many calls
+- 1996–2025 yearly averages for ten cities, and monthly ones for London, from the same API. These never change, so they're stored in `src/data/climate.json` rather than fetched by visitors; a GitHub Action (`.github/workflows/climate.yml`) regenerates it every 10 January and opens a PR, or run `npm run climate` by hand. It waits out Open-Meteo's rate limits, since multi-year requests count as many calls
 - city search from the Geocoding API
 
 A "dry day" is a day with less than 1 mm of precipitation, the flip side of the usual meteorological "rain day" definition.
