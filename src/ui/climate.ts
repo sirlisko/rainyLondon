@@ -1,6 +1,7 @@
 import climate from '../data/climate.json'
 import { isSamePlace, type City } from '../cities'
-import { esc, ordinal, rain } from './format'
+import { placeName, t } from '../i18n'
+import { decimal, esc, joinNames, rain } from './format'
 
 const LAKE = 'Lake Maggiore'
 // Places people picture as sunny or glamorous; the headline names the ones London beats.
@@ -10,9 +11,6 @@ const { cities } = climate
 const london = cities.find(c => c.name === 'London')!
 const period = `${climate.from}–${climate.to}`
 const yearCount = climate.to - climate.from + 1
-
-export const joinNames = (names: string[]): string =>
-  names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`
 
 export const rivalsBeaten = (): string[] => HEADLINE_RIVALS
   .filter(name => (cities.find(c => c.name === name)?.avgMm ?? 0) > london.avgMm)
@@ -26,8 +24,7 @@ export function versusAverage (place: Pick<City, 'latitude' | 'longitude'>, last
   const avg = cities.find(c => isSamePlace(c, place))?.avgMm
   if (!avg) return undefined
   const pct = Math.round((last12Mm / avg - 1) * 100)
-  if (Math.abs(pct) < ABOUT_AVERAGE_PCT) return `About average for ${period}`
-  return `${Math.abs(pct)}% ${pct < 0 ? 'drier' : 'wetter'} than its ${period} average`
+  return Math.abs(pct) < ABOUT_AVERAGE_PCT ? t.climate.aboutAverage(period) : t.climate.versusAverage(pct, period)
 }
 
 // Figures quoted in static copy (footer, data note) so they follow the data file and units.
@@ -44,34 +41,33 @@ export function renderClimate (root: HTMLElement): void {
   const max = ranked.at(-1)!.avgMm
   const position = ranked.indexOf(london) + 1
   const lake = cities.find(c => c.name === LAKE)
-  const beaten = rivalsBeaten()
+  const beaten = joinNames(rivalsBeaten().map(placeName))
 
   const rows = ranked.map((c, i) => {
     const cls = c === london ? ' rank--london' : c === lake ? ' rank--lake' : ''
     const note = c === lake
-      ? '<span class="rank__note">where I grew up</span>'
-      : c === london ? '<span class="rank__note">where I live now</span>' : ''
+      ? `<span class="rank__note">${t.climate.home}</span>`
+      : c === london ? `<span class="rank__note">${t.climate.london}</span>` : ''
     return `<li class="rank${cls}">
       <span class="rank__pos">${i + 1}</span>
-      <span class="rank__name">${esc(c.name)}${note}</span>
+      <span class="rank__name">${esc(placeName(c.name))}${note}</span>
       <span class="rank__bar" aria-hidden="true"><span style="--w:${(c.avgMm / max) * 100}%"></span></span>
       <span class="rank__value">${rain(c.avgMm)}</span>
-      <span class="rank__dry">${c.avgDryDays} dry days</span>
+      <span class="rank__dry">${t.climate.dryDays(c.avgDryDays)}</span>
     </li>`
   }).join('')
 
   const lakeNote = lake
-    ? `<p class="climate__note">I grew up on Lake Maggiore, in northern Italy, and lived there until I was 21, so it had to be on the list.
-        It gets ${(lake.avgMm / london.avgMm).toFixed(1)}× as much rain as London, and was wetter
-        in ${lake.yearsWetterThanLondon === yearCount ? 'every one' : lake.yearsWetterThanLondon} of these ${yearCount} years.</p>`
+    ? `<p class="climate__note">${t.climate.lake({
+        times: decimal(lake.avgMm / london.avgMm), wetterYears: lake.yearsWetterThanLondon, years: yearCount
+      })}</p>`
     : ''
 
   root.innerHTML = `
-    <h2 class="climate__title">${beaten.length
-      ? `London gets less rain than ${joinNames(beaten)}.`
-      : `London gets ${rain(london.avgMm)} of rain a year.`}</h2>
-    <p class="climate__lead">Over ${period} it averaged ${rain(london.avgMm)} of rain a year, and ${london.avgDryDays} of its 365 days were dry.
-      Of these ${cities.length} places, it's the <strong>${position === 1 ? '' : `${ordinal(position)} `}driest</strong>.</p>
+    <h2 class="climate__title">${beaten ? t.climate.titleBeaten(beaten) : t.climate.title(rain(london.avgMm))}</h2>
+    <p class="climate__lead">${t.climate.lead({
+      from: climate.from, to: climate.to, amount: rain(london.avgMm), dryDays: london.avgDryDays, places: cities.length, position
+    })}</p>
     <ol class="ranking">${rows}</ol>
     ${lakeNote}`
 }

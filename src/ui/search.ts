@@ -1,5 +1,6 @@
 import { track } from '../analytics'
 import { searchCity, type SearchResult } from '../api'
+import { t } from '../i18n'
 import { esc } from './format'
 
 export function mountSearch (root: HTMLElement, onPick: (city: SearchResult) => void): void {
@@ -39,7 +40,7 @@ export function mountSearch (root: HTMLElement, onPick: (city: SearchResult) => 
     track('add-city', { city: r.name, country: r.country })
     input.value = ''
     results = []
-    status.textContent = `${r.name} added`
+    status.textContent = t.search.added(r.name)
     close()
   }
 
@@ -55,10 +56,10 @@ export function mountSearch (root: HTMLElement, onPick: (city: SearchResult) => 
       try {
         results = await searchCity(q, inflight.signal)
         active = results.length ? 0 : -1
-        status.textContent = results.length ? `${results.length} results` : 'No places found'
+        status.textContent = results.length ? t.search.results(results.length) : t.search.none
         paint()
       } catch (err) {
-        if ((err as Error).name !== 'AbortError') status.textContent = 'Search is unavailable right now'
+        if ((err as Error).name !== 'AbortError') status.textContent = t.search.unavailable
       }
     }, 220)
   })
