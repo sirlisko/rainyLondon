@@ -356,6 +356,10 @@ main { width: var(--column); margin: 0 auto; }
   .rank__dry { grid-area: dry; text-align: left; font-size: 0.8125rem; }
 }
 
+@media (min-width: 641px) {
+  .rank:lang(it) { grid-template-columns: 2.25rem minmax(8rem, 13rem) 1fr 5.5rem 8.5rem; }
+}
+
 /* League */
 
 .league { padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(4rem, 8vw, 6rem); }
@@ -451,6 +455,13 @@ main { width: var(--column); margin: 0 auto; }
   gap: 0 1.25rem;
   align-items: center;
   padding-inline: 0.75rem;
+}
+
+/* "giorni asciutti" is wider than "dry days". */
+@media (min-width: 901px) {
+  :is(.rows__head, .row):lang(it) {
+    grid-template-columns: 1.5rem minmax(9rem, 1.4fr) 7.5rem minmax(8rem, 2fr) 8.5rem minmax(7rem, 1.3fr) 2rem;
+  }
 }
 
 .rows__head {

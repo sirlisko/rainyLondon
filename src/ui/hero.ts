@@ -1,9 +1,10 @@
 import type { Current } from '../api'
 import { LONDON } from '../cities'
 import { AHEAD_HOURS, describe, isRaining, type HourAhead, type Outlook } from '../weather'
-import { joinNames, rivalsBeaten } from './climate'
+import { placeName, t } from '../i18n'
+import { rivalsBeaten } from './ranking'
 import { icon } from './icons'
-import { clock, esc, temp, tempUnit } from './format'
+import { clock, esc, joinNames, temp, tempUnit } from './format'
 
 export interface HeroData {
   current: Current
@@ -11,34 +12,30 @@ export interface HeroData {
   visitor?: { name: string, current: Current }
 }
 
-const days = (hours: number): string => {
-  const d = Math.floor(hours / 24)
-  return d === 1 ? 'a day' : `${d} days`
-}
+const days = (hours: number): number => Math.floor(hours / 24)
 
 export function outlookLines (o: Outlook, raining: boolean): string[] {
   const lines: string[] = []
   if (raining) {
-    if (o.dryHoursBeforeThisRain === null) lines.push('The first rain in over two weeks.')
-    else if (o.dryHoursBeforeThisRain >= 48) lines.push(`The first rain in ${days(o.dryHoursBeforeThisRain)}.`)
+    if (o.dryHoursBeforeThisRain === null) lines.push(t.outlook.firstRainInWeeks)
+    else if (o.dryHoursBeforeThisRain >= 48) lines.push(t.outlook.firstRainIn(days(o.dryHoursBeforeThisRain)))
   } else if (o.hoursSinceRain === null) {
-    lines.push('No rain in over two weeks.')
+    lines.push(t.outlook.noRainInWeeks)
   } else if (o.hoursSinceRain >= 24) {
-    lines.push(`Dry for ${days(o.hoursSinceRain)}.`)
+    lines.push(t.outlook.dryFor(days(o.hoursSinceRain)))
   } else if (o.hoursSinceRain > 0) {
-    lines.push(`Last rain ${o.hoursSinceRain === 1 ? 'an hour' : `${o.hoursSinceRain} hours`} ago.`)
+    lines.push(t.outlook.lastRain(o.hoursSinceRain))
   }
   if (o.turn) {
-    const when = `around ${o.turn.at}${o.turn.tomorrow ? ' tomorrow' : ''}`
-    lines.push(raining ? `Should ease off ${when}.` : `Rain likely from ${when}.`)
+    lines.push(raining ? t.outlook.easesOff(o.turn) : t.outlook.rainFrom(o.turn))
   } else if (raining && o.ahead.length === AHEAD_HOURS) {
-    lines.push(`Set in for the next ${AHEAD_HOURS} hours.`)
+    lines.push(t.outlook.setIn(AHEAD_HOURS))
   } else if (o.restOfDayChance !== null) {
     lines.push(o.restOfDayChance >= 50
-      ? `Take an umbrella later: ${o.restOfDayChance}% chance of rain.`
+      ? t.outlook.umbrella(o.restOfDayChance)
       : o.restOfDayChance === 0
-        ? 'No rain expected for the rest of today.'
-        : `${o.restOfDayChance}% chance of rain for the rest of today.`)
+        ? t.outlook.noneExpected
+        : t.outlook.chance(o.restOfDayChance))
   }
   return lines
 }
@@ -56,18 +53,15 @@ function aheadStrip (ahead: HourAhead[]): string {
     return `<rect class="ahead__bar${x.likely ? ' ahead__bar--likely' : ''}" x="${i * (w + gap)}" y="${h - bh}" width="${w}" height="${bh}" rx="1.5"/>`
   }).join('')
   const peak = ahead.reduce((a, b) => (b.chance ?? 0) > (a.chance ?? 0) ? b : a)
-  const label = `Chance of rain over the next ${ahead.length} hours peaks at ${peak.chance}% around ${peak.time.slice(11, 16)}`
-  return `<p class="ahead__label">Next ${ahead.length} hours</p>
+  const label = t.ahead.peak(ahead.length, peak.chance, peak.time.slice(11, 16))
+  return `<p class="ahead__label">${t.ahead.label(ahead.length)}</p>
     <svg class="ahead__chart" viewBox="0 0 ${ahead.length * (w + gap) - gap} ${h}" preserveAspectRatio="none" role="img" aria-label="${label}">${bars}</svg>
     <p class="ahead__times"><span>${ahead[0].time.slice(11, 16)}</span><span>${ahead.at(-1)!.time.slice(11, 16)}</span></p>`
 }
 
 export function shareText (current: Current): string {
-  const rivals = joinNames(rivalsBeaten())
-  if (isRaining(current)) {
-    return `Yes, it's raining in London right now.${rivals ? ` Still, it gets less rain than ${rivals}.` : ''}`
-  }
-  return `It's not raining in London right now.${rivals ? ` It gets less rain than ${rivals}.` : ''}`
+  const rivals = joinNames(rivalsBeaten().map(placeName))
+  return isRaining(current) ? t.share.wet(rivals) : t.share.dry(rivals)
 }
 
 export function renderHero (el: HTMLElement, { current, outlook, visitor }: HeroData): void {
@@ -82,21 +76,19 @@ export function renderHero (el: HTMLElement, { current, outlook, visitor }: Hero
   const drawn = `${raining}|${kind}|${current.isDay}`
   if (answerEl.dataset.drawn !== drawn) {
     answerEl.dataset.drawn = drawn
-    answerEl.innerHTML = `${raining ? 'Yes' : 'No'}<span class="hero__dot">${icon(kind, current.isDay)}</span>`
+    answerEl.innerHTML = `${raining ? t.yes : t.no}<span class="hero__dot">${icon(kind, current.isDay)}</span>`
   }
   el.querySelector('.hero__detail')!.innerHTML =
-    `${temp(current.temperature)}${tempUnit()} · ${label} · ${clock(LONDON.timezone)} in London`
+    `${temp(current.temperature)}${tempUnit()} · ${label} · ${t.hero.clock(clock(LONDON.timezone))}`
   // The hero repaints on refreshes and unit changes; only a changed answer is worth announcing.
   const announce = el.querySelector('.hero__announce')!
-  const answer = raining ? "Yes, it's raining in London right now." : "No, it's not raining in London right now."
+  const answer = raining ? t.hero.announceWet : t.hero.announceDry
   if (announce.textContent !== answer) announce.textContent = answer
   el.querySelector('.hero__outlook')!.textContent = outlook ? outlookLines(outlook, raining).join(' ') : ''
   el.querySelector('.hero__ahead')!.innerHTML = outlook ? aheadStrip(outlook.ahead) : ''
-  el.querySelector('.hero__quip')!.textContent = raining
-    ? 'Fine, it is. Enjoy it while it lasts.'
-    : 'Surprised? The numbers say London is drier than you think.'
+  el.querySelector('.hero__quip')!.textContent = raining ? t.hero.quipWet : t.hero.quipDry
   el.querySelector('.hero__visitor')!.innerHTML = visitor
-    ? `And in ${esc(visitor.name)}? <strong>${isRaining(visitor.current) ? 'Raining' : 'Dry'}</strong>, ${temp(visitor.current.temperature)}${tempUnit()}.`
+    ? t.hero.visitor(esc(visitor.name), isRaining(visitor.current), `${temp(visitor.current.temperature)}${tempUnit()}`)
     : ''
   el.querySelector<HTMLElement>('.hero__share')!.hidden = false
 }
@@ -104,6 +96,6 @@ export function renderHero (el: HTMLElement, { current, outlook, visitor }: Hero
 export function renderHeroError (el: HTMLElement): void {
   el.dataset.state = 'error'
   el.setAttribute('aria-busy', 'false')
-  el.querySelector('.hero__answer')!.textContent = 'Hmm.'
-  el.querySelector('.hero__detail')!.textContent = "Couldn't reach the weather service. Trying again in a minute…"
+  el.querySelector('.hero__answer')!.textContent = t.hero.errorAnswer
+  el.querySelector('.hero__detail')!.textContent = t.hero.error
 }

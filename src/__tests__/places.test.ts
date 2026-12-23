@@ -1,7 +1,9 @@
 import { expect, it } from 'vitest'
 import { distanceKm, isSamePlace, LONDON } from '../cities'
 import climate from '../data/climate.json'
-import { joinNames, rivalsBeaten, versusAverage } from '../ui/climate'
+import { versusAverage } from '../ui/climate'
+import { joinNames } from '../ui/format'
+import { rivalsBeaten } from '../ui/ranking'
 
 it('measures great-circle distance', () => {
   expect(distanceKm(LONDON, { latitude: 48.8534, longitude: 2.3488 })).toBeCloseTo(343, -1)

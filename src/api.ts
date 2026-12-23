@@ -1,4 +1,5 @@
 import type { City } from './cities'
+import { countryName, lang, placeName } from './i18n'
 
 export interface Current {
   time: string
@@ -150,7 +151,7 @@ const toResult = (r: GeoResult): SearchResult => ({
 
 export async function searchCity (name: string, signal?: AbortSignal): Promise<SearchResult[]> {
   const url = 'https://geocoding-api.open-meteo.com/v1/search?' + new URLSearchParams({
-    name, count: '6', language: 'en', format: 'json'
+    name, count: '6', language: lang, format: 'json'
   }).toString()
   const res = await fetch(url, { signal })
   if (!res.ok) throw new Error(`${res.status} ${res.statusText}`)
@@ -159,15 +160,22 @@ export async function searchCity (name: string, signal?: AbortSignal): Promise<S
 }
 
 export function fetchCityById (id: number): Promise<SearchResult> {
-  const url = `https://geocoding-api.open-meteo.com/v1/get?id=${id}`
-  return cached(`geo:${id}`, 7 * 24 * 60 * 60_000, async () => toResult(await getJson<GeoResult>(url)))
+  const url = `https://geocoding-api.open-meteo.com/v1/get?id=${id}&language=${lang}`
+  return cached(`geo:${lang}:${id}`, 7 * 24 * 60 * 60_000, async () => toResult(await getJson<GeoResult>(url)))
 }
 
 export async function fetchVisitorCity (): Promise<City & { region?: string } | undefined> {
   const res = await fetch('/api/geo')
   if (!res.ok || !res.headers.get('content-type')?.includes('json')) return undefined
-  const g = await res.json() as { city?: string, country?: string, region?: string, latitude?: number, longitude?: number, timezone?: string }
+  const g = await res.json() as { city?: string, country?: string, countryCode?: string, region?: string, latitude?: number, longitude?: number, timezone?: string }
   // 0,0 is what unresolvable IPs (and `netlify dev --geo=mock`) report.
   if (!g.city || !g.timezone || !g.latitude || !g.longitude) return undefined
-  return { name: g.city, country: g.country ?? '', region: g.region, latitude: g.latitude, longitude: g.longitude, timezone: g.timezone }
+  return {
+    name: placeName(g.city),
+    country: (g.countryCode && countryName(g.countryCode)) ?? g.country ?? '',
+    region: g.region && placeName(g.region),
+    latitude: g.latitude,
+    longitude: g.longitude,
+    timezone: g.timezone
+  }
 }

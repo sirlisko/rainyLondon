@@ -12,7 +12,7 @@ interface Geo {
 export default (_request: Request, context: { geo: Geo }): Response => {
   const { city, country, subdivision, latitude, longitude, timezone } = context.geo
   return Response.json(
-    { city, country: country?.name, region: subdivision?.name, latitude, longitude, timezone },
+    { city, country: country?.name, countryCode: country?.code, region: subdivision?.name, latitude, longitude, timezone },
     { headers: { 'cache-control': 'private, no-store' } }
   )
 }

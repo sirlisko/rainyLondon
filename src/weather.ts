@@ -1,42 +1,41 @@
 import type { Current, History, Hourly } from './api'
+import { t } from './i18n'
 
 export type Kind = 'clear' | 'partly' | 'cloud' | 'fog' | 'drizzle' | 'rain' | 'snow' | 'storm'
 
-const LABELS: Record<number, [string, Kind]> = {
-  0: ['Clear sky', 'clear'],
-  1: ['Mainly clear', 'clear'],
-  2: ['Partly cloudy', 'partly'],
-  3: ['Overcast', 'cloud'],
-  45: ['Fog', 'fog'],
-  48: ['Freezing fog', 'fog'],
-  51: ['Light drizzle', 'drizzle'],
-  53: ['Drizzle', 'drizzle'],
-  55: ['Heavy drizzle', 'drizzle'],
-  56: ['Freezing drizzle', 'drizzle'],
-  57: ['Freezing drizzle', 'drizzle'],
-  61: ['Light rain', 'rain'],
-  63: ['Rain', 'rain'],
-  65: ['Heavy rain', 'rain'],
-  66: ['Freezing rain', 'rain'],
-  67: ['Freezing rain', 'rain'],
-  71: ['Light snow', 'snow'],
-  73: ['Snow', 'snow'],
-  75: ['Heavy snow', 'snow'],
-  77: ['Snow grains', 'snow'],
-  80: ['Light showers', 'rain'],
-  81: ['Showers', 'rain'],
-  82: ['Violent showers', 'rain'],
-  85: ['Snow showers', 'snow'],
-  86: ['Snow showers', 'snow'],
-  95: ['Thunderstorm', 'storm'],
-  96: ['Thunderstorm, hail', 'storm'],
-  99: ['Thunderstorm, hail', 'storm']
+const KINDS: Record<number, Kind> = {
+  0: 'clear',
+  1: 'clear',
+  2: 'partly',
+  3: 'cloud',
+  45: 'fog',
+  48: 'fog',
+  51: 'drizzle',
+  53: 'drizzle',
+  55: 'drizzle',
+  56: 'drizzle',
+  57: 'drizzle',
+  61: 'rain',
+  63: 'rain',
+  65: 'rain',
+  66: 'rain',
+  67: 'rain',
+  71: 'snow',
+  73: 'snow',
+  75: 'snow',
+  77: 'snow',
+  80: 'rain',
+  81: 'rain',
+  82: 'rain',
+  85: 'snow',
+  86: 'snow',
+  95: 'storm',
+  96: 'storm',
+  99: 'storm'
 }
 
-export function describe (code: number): { label: string, kind: Kind } {
-  const [label, kind] = LABELS[code] ?? ['Unknown', 'cloud']
-  return { label, kind }
-}
+export const describe = (code: number): { label: string, kind: Kind } =>
+  ({ label: t.weather[code] ?? t.unknownWeather, kind: KINDS[code] ?? 'cloud' })
 
 export function isRaining (c: Current): boolean {
   const { kind } = describe(c.weatherCode)

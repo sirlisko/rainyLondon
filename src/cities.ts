@@ -1,3 +1,5 @@
+import { placeName } from './i18n'
+
 export interface City {
   name: string
   country: string
@@ -8,8 +10,8 @@ export interface City {
 }
 
 export const LONDON: City = {
-  name: 'London',
-  country: 'United Kingdom',
+  name: placeName('London'),
+  country: placeName('United Kingdom'),
   latitude: 51.5074,
   longitude: -0.1278,
   timezone: 'Europe/London',
@@ -18,7 +20,7 @@ export const LONDON: City = {
 
 export const VERBANIA: City = {
   name: 'Verbania',
-  country: 'Italy',
+  country: placeName('Italy'),
   latitude: 45.9214,
   longitude: 8.5518,
   timezone: 'Europe/Rome',
@@ -41,7 +43,7 @@ export const POOL: City[] = [
   { name: 'Mumbai', country: 'India', latitude: 19.0728, longitude: 72.8826, timezone: 'Asia/Kolkata' },
   { name: 'Sydney', country: 'Australia', latitude: -33.8679, longitude: 151.2073, timezone: 'Australia/Sydney' },
   { name: 'Cairo', country: 'Egypt', latitude: 30.0626, longitude: 31.2497, timezone: 'Africa/Cairo' }
-]
+].map(c => ({ ...c, name: placeName(c.name), country: placeName(c.country) }))
 
 export function pickRandom (pool: City[], n: number): City[] {
   const copy = [...pool]

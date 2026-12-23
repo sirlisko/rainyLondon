@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Piove a Londra?</title>
+  <meta name="description"
+    content="Sta piovendo a Londra? Probabilmente no. La risposta in diretta, più 30 anni di dati reali sulla pioggia per confrontare Londra con altre città del mondo.">
+  <link rel="canonical" href="https://rainylondon.sirlisko.com/it/">
+  <link rel="alternate" hreflang="en" href="https://rainylondon.sirlisko.com/">
+  <link rel="alternate" hreflang="it" href="https://rainylondon.sirlisko.com/it/">
+  <link rel="alternate" hreflang="x-default" href="https://rainylondon.sirlisko.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sta piovendo a Londra?">
+  <meta property="og:description"
+    content="Probabilmente no. A Londra cade meno pioggia che a Roma, New York e Sydney. Dati reali, in diretta e su 30 anni.">
+  <meta property="og:url" content="https://rainylondon.sirlisko.com/it/">
+  <meta property="og:image" content="https://rainylondon.sirlisko.com/og-it.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt"
+    content="Sta piovendo a Londra? Probabilmente no. A Londra cadono in media {{londonMm}} di pioggia l'anno, meno che a Sydney, Roma e New York.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#e8ebee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+
+<body>
+  <section class="hero" data-state="loading" aria-busy="true">
+    <div class="hero__rain" aria-hidden="true"></div>
+    <p class="hero__announce visually-hidden" aria-live="polite"></p>
+    <a class="hero__brand" href="/it/">Rainy London?</a>
+    <div class="toggle toggle--units" role="group" aria-label="Unità di misura">
+      <button type="button" data-units="metric" aria-pressed="true">°C, mm</button>
+      <button type="button" data-units="imperial" aria-pressed="false">°F, in</button>
+    </div>
+    <h1 class="hero__question">Sta piovendo a Londra?</h1>
+    <div class="hero__main">
+      <p class="hero__answer">…</p>
+      <div class="hero__info">
+        <p class="hero__detail">Controllo il cielo sopra Westminster…</p>
+        <p class="hero__outlook"></p>
+        <div class="hero__ahead"></div>
+        <p class="hero__visitor"></p>
+        <p class="hero__quip"></p>
+        <div class="hero__actions">
+          <button class="hero__share" type="button" hidden>Condividi</button>
+          <a class="hero__cue" href="#evidence">Le prove <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="evidence">
+    <section class="climate">{{ranking}}</section>
+
+    <section class="league">
+      <header class="league__head">
+        <div>
+          <h2 class="league__title">La classifica della pioggia</h2>
+          <p class="league__summary" aria-live="polite"></p>
+        </div>
+        <div class="league__controls">
+          <div class="toggle" role="group" aria-label="Ordina per">
+            <button type="button" data-sort="mm" aria-pressed="true">Meno pioggia</button>
+            <button type="button" data-sort="dry" aria-pressed="false">Più giorni asciutti</button>
+          </div>
+          <div class="search">
+            <label class="visually-hidden" for="city-search">Aggiungi una città</label>
+            <input id="city-search" type="search" placeholder="Aggiungi una città…" autocomplete="off" spellcheck="false"
+              role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-results">
+            <ul id="city-results" role="listbox" hidden></ul>
+            <p class="search__status visually-hidden" aria-live="polite"></p>
+          </div>
+        </div>
+      </header>
+      <div class="rows__head" aria-hidden="true">
+        <span></span><span></span><span>Adesso</span><span>Pioggia, ultimi 12 mesi</span><span>Giorni asciutti</span><span>Ultimi 30 giorni</span><span></span>
+      </div>
+      <ol class="rows"></ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <details class="about">
+      <summary>Da dove vengono i dati</summary>
+      <p>Tutto quello che vedi qui viene da <a href="https://open-meteo.com/">Open-Meteo</a>. I dati annuali e degli
+        ultimi 12 mesi usano il suo archivio storico, basato sulla rianalisi ERA5: ricostruisce il meteo del passato a
+        partire dalle osservazioni, su una griglia di celle larghe diversi chilometri, invece di leggere un solo
+        pluviometro. Così tutte le città si possono confrontare tra loro, ma i numeri possono essere diversi dalle medie
+        delle stazioni meteo che trovi altrove.</p>
+      <p>La differenza più grande è quella di Sydney: qui sono <span data-climate-mm="Sydney">{{sydneyMm}}</span> l'anno, contro i <a
+          href="https://www.bom.gov.au/climate/current/annual/nsw/sydney.shtml">1213 mm di Observatory Hill</a>. A Londra
+        la stazione di St James's Park registra <a href="https://en.wikipedia.org/wiki/Climate_of_London">circa 628
+          mm</a>, poco meno dei <span data-climate-mm="London">{{londonMm}}</span> di questa pagina. Il risultato non cambia: anche
+        secondo le stazioni, a Londra cade meno pioggia che a Roma, New York e Sydney.</p>
+      <p>Un giorno asciutto è un giorno con meno di 1 mm di pioggia, il contrario della definizione meteorologica di
+        giorno di pioggia.</p>
+    </details>
+    <p class="footer__line">Dati veri, niente leggende. La classifica va <span class="footer__period nowrap"></span> (i dati sulla pioggia diventano definitivi dopo circa una settimana), le medie annuali coprono il <span
+        class="nowrap">{{period}}</span>. Le condizioni attuali si aggiornano ogni 15 minuti.</p>
+    <p class="footer__line"><a href="https://open-meteo.com/">Dati meteo di Open-Meteo.com</a> (CC BY 4.0) · Fatto da <a
+        href="https://sirlisko.com">sirlisko</a>, che viene dal Lago&nbsp;Maggiore.</p>
+    <p class="footer__line"><a href="/it/quanto-piove-a-londra/">Quanto piove a Londra?</a></p>
+    <p class="footer__line">In italiano, così posso finalmente provare a convincere mia mamma. C'è anche <a href="/" hreflang="en" lang="en">in English</a>.</p>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>

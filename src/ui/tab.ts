@@ -1,3 +1,4 @@
+import { t } from '../i18n'
 import type { Kind } from '../weather'
 import { icon } from './icons'
 
@@ -5,7 +6,7 @@ import { icon } from './icons'
 const TILE = '<style>.tile{fill:#e8ebee}svg{color:#2c55c9}@media (prefers-color-scheme:dark){.tile{fill:#15181e}svg{color:#86a8ff}}</style><rect class="tile" width="32" height="32" rx="8"/>'
 
 export function paintTab (raining: boolean, kind: Kind, isDay: boolean): void {
-  document.title = `${raining ? 'Yes.' : 'No.'} · Is It Raining in London?`
+  document.title = `${raining ? t.yes : t.no}. · ${t.title}`
   const glyph = icon(kind, isDay)
     .replace('<svg ', '<svg x="4" y="4" width="24" height="24" overflow="visible" ')
     .replace('stroke-width="1.75"', 'stroke-width="2.2"')

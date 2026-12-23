@@ -1,3 +1,5 @@
+import { t } from '../i18n'
+
 export type Units = 'metric' | 'imperial'
 
 const UNITS_KEY = 'units'
@@ -23,14 +25,12 @@ const ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;'
 
 export const esc = (s: string): string => s.replace(/[&<>"']/g, c => ESCAPES[c])
 
-export function ordinal (n: number): string {
-  const s = ['th', 'st', 'nd', 'rd']
-  const v = n % 100
-  return n + (s[(v - 20) % 10] ?? s[v] ?? s[0])
-}
+const whole = new Intl.NumberFormat(t.locale, { maximumFractionDigits: 0 })
+const oneDecimal = new Intl.NumberFormat(t.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 
-const whole =new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 })
-const oneDecimal = new Intl.NumberFormat('en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+const list = new Intl.ListFormat(t.locale, { type: 'conjunction' })
+
+export const joinNames = (names: string[]): string => list.format(names)
 
 export const rainUnit = (): string => units === 'metric' ? 'mm' : 'in'
 
@@ -56,10 +56,10 @@ export function tickClocks (root: ParentNode): void {
 }
 
 export function localTime (timezone: string, date = new Date()): string {
-  return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: timezone }).format(date)
+  return new Intl.DateTimeFormat(t.locale, { hour: '2-digit', minute: '2-digit', timeZone: timezone }).format(date)
 }
 
 export function shortDate (iso: string): string {
-  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+  return new Intl.DateTimeFormat(t.locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
     .format(new Date(`${iso}T00:00:00Z`))
 }

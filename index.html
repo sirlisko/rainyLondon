@@ -8,6 +8,9 @@
   <meta name="description"
     content="Is it raining in London right now? Probably not. A live answer, plus 30 years of real rainfall data comparing London with cities around the world.">
   <link rel="canonical" href="https://rainylondon.sirlisko.com/">
+  <link rel="alternate" hreflang="en" href="https://rainylondon.sirlisko.com/">
+  <link rel="alternate" hreflang="it" href="https://rainylondon.sirlisko.com/it/">
+  <link rel="alternate" hreflang="x-default" href="https://rainylondon.sirlisko.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Is it raining in London right now?">
   <meta property="og:description"
@@ -17,7 +20,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt"
-    content="Is it raining in London? Probably not. London averages 671 mm of rain a year, less than Sydney, Rome and New York.">
+    content="Is it raining in London? Probably not. London averages {{londonMm}} of rain a year, less than Sydney, Rome and New York.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#e8ebee" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
@@ -52,7 +55,7 @@
   </section>
 
   <main id="evidence">
-    <section class="climate"></section>
+    <section class="climate">{{ranking}}</section>
 
     <section class="league">
       <header class="league__head">
@@ -88,18 +91,20 @@
         use its historical dataset, which is based on ERA5 reanalysis: it reconstructs past weather from observations on
         a grid of cells several kilometres wide, instead of reading a single rain gauge. That makes every city directly
         comparable, but the numbers can differ from the weather-station averages quoted elsewhere.</p>
-      <p>Sydney shows the biggest gap: <span data-climate-mm="Sydney"></span> a year here, against <a
+      <p>Sydney shows the biggest gap: <span data-climate-mm="Sydney">{{sydneyMm}}</span> a year here, against <a
           href="https://www.bom.gov.au/climate/current/annual/nsw/sydney.shtml">1,213 mm at Observatory Hill</a>.
         London's St James's Park station records <a href="https://en.wikipedia.org/wiki/Climate_of_London">about 628
-          mm</a>, slightly less than the <span data-climate-mm="London"></span> here. The headline holds either way: on
+          mm</a>, slightly less than the <span data-climate-mm="London">{{londonMm}}</span> here. The headline holds either way: on
         station figures too, London gets less rain than Rome, New York and Sydney.</p>
       <p>A dry day is one with less than 1 mm of rain, the flip side of the usual meteorological definition of a rain
         day.</p>
     </details>
     <p class="footer__line">Real data, no myths. The league covers <span class="footer__period nowrap"></span> (rainfall records take about a week to be finalised), the yearly averages <span
-        class="nowrap" data-climate-period></span>. Current conditions refresh every 15 minutes.</p>
+        class="nowrap">{{period}}</span>. Current conditions refresh every 15 minutes.</p>
     <p class="footer__line"><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0) · Made by <a
         href="https://sirlisko.com">sirlisko</a>, who grew up on Lake&nbsp;Maggiore.</p>
+    <p class="footer__line"><a href="/how-often-does-it-rain-in-london/">How often does it rain in London?</a></p>
+    <p class="footer__line">Also <a href="/it/" hreflang="it" lang="it">in italiano</a>, so I can finally try to convince my mum.</p>
   </footer>
 
   <script type="module" src="/src/main.ts"></script>

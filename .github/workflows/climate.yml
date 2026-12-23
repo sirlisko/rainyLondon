@@ -23,10 +23,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run climate
+      # Uses the runner's Chrome. Stale images shouldn't hold back the data.
+      - run: npm run og
+        continue-on-error: true
       - run: npm test
       - uses: peter-evans/create-pull-request@v7
         with:
           branch: chore/climate-data
           commit-message: 'chore: refresh 30-year climate data'
           title: 'chore: refresh 30-year climate data'
-          body: Yearly refresh of `src/data/climate.json` from Open-Meteo's historical API.
+          body: Yearly refresh of `src/data/climate.json` from Open-Meteo's historical API, and of the share images drawn from it. If the images haven't changed, run `npm run og` by hand.

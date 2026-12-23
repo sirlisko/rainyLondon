@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Often Does It Rain in London? About {{rainyDays}} Days a Year</title>
+  <meta name="description"
+    content="London has about {{rainyDays}} rainy days a year, roughly one in three, but only {{amount}} of rain: less than Rome, New York or Sydney.">
+  <link rel="canonical" href="https://rainylondon.sirlisko.com/how-often-does-it-rain-in-london/">
+  <link rel="alternate" hreflang="en" href="https://rainylondon.sirlisko.com/how-often-does-it-rain-in-london/">
+  <link rel="alternate" hreflang="it" href="https://rainylondon.sirlisko.com/it/quanto-piove-a-londra/">
+  <link rel="alternate" hreflang="x-default" href="https://rainylondon.sirlisko.com/how-often-does-it-rain-in-london/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How Often Does It Rain in London? About {{rainyDays}} Days a Year">
+  <meta property="og:description"
+    content="London has about {{rainyDays}} rainy days a year, roughly one in three, but only {{amount}} of rain: less than Rome, New York or Sydney.">
+  <meta property="og:url" content="https://rainylondon.sirlisko.com/how-often-does-it-rain-in-london/">
+  <meta property="og:image" content="https://rainylondon.sirlisko.com/og-year.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt"
+    content="An average year in London, one dot per day: about {{rainyDays}} are blue, for rain.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#e8ebee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/src/facts.css">
+</head>
+
+<body>
+  <main class="facts">
+    <a class="facts__brand" href="/">Rainy London?</a>
+
+    <h1>How often does it rain in London?</h1>
+    <p class="facts__answer">About <strong>{{rainyDays}} days a year</strong>, or roughly one day in three. The other {{dryDays}} are dry.</p>
+    <p>That's the average for {{period}}, counting every day with at least 1 mm of rain. Today might be one of them:
+      <a href="/">is it raining in London right now?</a></p>
+
+    <figure class="year">
+      <ol>
+        {{year}}
+      </ol>
+      <figcaption>An average year in London: one dot per day, blue for rain. It shows how many days are rainy, not which ones.</figcaption>
+    </figure>
+
+    <h2>Is London really that rainy?</h2>
+    <p>Not if you measure how much falls. London gets about {{amount}} of rain a year, less than Rome, New York and
+      Sydney. But it comes a little at a time: all three have fewer rainy days than London. That's probably where the
+      reputation comes from. It doesn't rain much, it just rains often.</p>
+
+    <table class="facts__table">
+      <caption>Rainy days and rainfall in an average year, {{period}}, from fewest rainy days to most</caption>
+      <thead>
+        <tr><th scope="col">Place</th><th scope="col">Rainy days a year</th><th scope="col">Rainfall a year</th></tr>
+      </thead>
+      <tbody>
+        {{cityRows}}
+      </tbody>
+    </table>
+
+    <h2>What is the wettest month in London?</h2>
+    <p>{{wettestMonths}} get the most rain on average, and {{driestMonth}} the least. But London has no real rainy season: every
+      month has between {{fewestMonthlyDays}} and {{mostMonthlyDays}} rainy days.</p>
+
+    <h2>What do London's weather stations say?</h2>
+    <p>Slightly fewer rainy days. The Met Office averages for 1991–2020 are <a href="https://www.metoffice.gov.uk/research/climate/maps-and-data/location-specific-long-term-averages/gcpsvg3nc">112 days and 615 mm
+        at Heathrow</a>, and <a href="https://www.metoffice.gov.uk/research/climate/maps-and-data/location-specific-long-term-averages/gcpvj0v07">120 days and 722 mm at Hampstead</a>.</p>
+    <p>The figures on this page come from ERA5 reanalysis, through <a href="https://open-meteo.com/">Open-Meteo</a>. It
+      reconstructs past weather on a grid of cells several kilometres wide, instead of reading a single rain gauge, so it
+      can count a few more days of light rain. In exchange, it measures every city the same way.</p>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__line"><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0) · Made by <a
+        href="https://sirlisko.com">sirlisko</a>, who grew up on Lake&nbsp;Maggiore.</p>
+    <p class="footer__line">Also <a href="/it/quanto-piove-a-londra/" hreflang="it" lang="it">in italiano</a>, so I can finally try to convince my mum.</p>
+  </footer>
+</body>
+
+</html>

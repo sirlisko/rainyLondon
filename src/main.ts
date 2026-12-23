@@ -6,20 +6,21 @@ import '@fontsource/inter/600.css'
 import './styles.css'
 import { fetchCityById, fetchCurrent, fetchHistory, fetchHourly, fetchVisitorCity, historyRange, type Current, type SearchResult } from './api'
 import { cityKey, isSamePlace, LONDON, pickRandom, POOL, VERBANIA, type City } from './cities'
+import { t } from './i18n'
 import { describe, isRaining, outlook, stats, type Outlook } from './weather'
 import { renderRow, type Entry, type Role, type Scale } from './ui/row'
 import { renderClimate, renderClimateRefs } from './ui/climate'
 import { renderHero, renderHeroError, shareText } from './ui/hero'
 import { mountSearch } from './ui/search'
 import { paintTab } from './ui/tab'
-import { getUnits, ordinal, setUnits, shortDate, tickClocks, type Units } from './ui/format'
+import { getUnits, setUnits, shortDate, tickClocks, type Units } from './ui/format'
 
 type SortBy = 'mm' | 'dry'
 
 const RANDOM_COUNT = 4
 const REFRESH_MS = 15 * 60_000
 const HERO_RETRY_MS = 60_000
-const SITE_URL = 'https://rainylondon.sirlisko.com/'
+const SITE_URL = `https://rainylondon.sirlisko.com${t.path}`
 const ADDED_KEY = 'added'
 const hero = document.querySelector<HTMLElement>('.hero')!
 const rows = document.querySelector<HTMLElement>('.rows')!
@@ -76,9 +77,9 @@ function sorted (): Entry[] {
 function renderSummary (list: Entry[]): void {
   const ready = list.filter(e => e.stats)
   const i = ready.findIndex(e => e.role === 'london')
-  const what = sortBy === 'mm' ? 'least total rain' : 'most dry days'
+  const phrase = sortBy === 'mm' ? t.league.leastRain : t.league.mostDryDays
   const html = list !== entries && i >= 0
-    ? `Over the last 12 months, London has the <strong>${i === 0 ? '' : ordinal(i + 1) + ' '}${what}</strong> of these ${ready.length} places.`
+    ? phrase(i + 1, ready.length)
     : ''
   // Live region: rewriting identical text would make screen readers repeat it.
   if (html !== lastSummary) summary.innerHTML = lastSummary = html
@@ -155,7 +156,7 @@ function syncPeriod (): boolean {
   const range = historyRange()
   if (range.end === historyEnd) return false
   historyEnd = range.end
-  document.querySelector('.footer__period')!.textContent = `${shortDate(range.start)} to ${shortDate(range.end)}`
+  document.querySelector('.footer__period')!.textContent = t.league.period(shortDate(range.start), shortDate(range.end))
   return true
 }
 
@@ -255,8 +256,8 @@ document.querySelector('.hero__share')!.addEventListener('click', async e => {
   }
   try {
     await navigator.clipboard.writeText(`${text} ${url}`)
-    button.textContent = 'Link copied'
-    setTimeout(() => { button.textContent = 'Share' }, 2000)
+    button.textContent = t.share.copied
+    setTimeout(() => { button.textContent = t.share.button }, 2000)
   } catch {}
 })
 
