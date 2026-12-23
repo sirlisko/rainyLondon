@@ -8,6 +8,8 @@ function ordinal (n: number): string {
 
 const nth = (position: number): string => position === 1 ? '' : `${ordinal(position)} `
 
+const dryDays = (n: number): string => n === 1 ? '1 dry day' : `${n} dry days`
+
 const days = (n: number): string => n === 1 ? 'a day' : `${n} days`
 
 const when = ({ at, tomorrow }: NonNullable<Outlook['turn']>): string => `around ${at}${tomorrow ? ' tomorrow' : ''}`
@@ -98,7 +100,7 @@ export const en = {
   climate: {
     home: 'where I grew up',
     london: 'where I live now',
-    dryDays: (n: number) => `${n} dry days`,
+    dryDays,
     titleBeaten: (rivals: string) => `London gets less rain than ${rivals}.`,
     title: (amount: string) => `London gets ${amount} of rain a year.`,
     lead: (c: { from: number, to: number, amount: string, dryDays: number, places: number, position: number }) =>
@@ -132,7 +134,7 @@ export const en = {
     last12Months: 'Last 12 months: ',
     dryDays: 'dry days',
     last30Days: 'Last 30 days: ',
-    recent: (amount: string, dryDays: number) => `${amount}, ${dryDays} dry days`,
+    recent: (amount: string, n: number) => `${amount}, ${dryDays(n)}`,
     sparkline: 'Daily rainfall over the last 30 days'
   },
 
