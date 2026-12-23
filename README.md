@@ -17,6 +17,8 @@ npm run dev
 
 Each page has its own `index.html`, with its text written in it. Text that depends on live data is in `src/i18n/`, one file per language, chosen by the page's `lang`. The `{{tokens}}` in the pages are filled at build time from `src/data/climate.json` (`src/prerender.ts`), and the tests check that the claims made around them still hold.
 
+The share images (`public/og*.png`) are drawn from the same data by `npm run og`, which needs Chrome; set `CHROME_PATH` if it isn't in the usual place.
+
 Deployed on Netlify at https://rainylondon.sirlisko.com. The "near you" card comes from a Netlify Edge Function (`netlify/edge-functions/geo.ts`) using Netlify's IP geolocation; it only works under `netlify dev` or when deployed, and the page simply skips that card elsewhere.
 
 ## Data

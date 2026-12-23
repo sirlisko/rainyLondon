@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "climate": "node scripts/climate.mjs",
+    "og": "node scripts/og.mjs",
     "test": "vitest run"
   },
   "author": {
