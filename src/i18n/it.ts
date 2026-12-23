@@ -130,6 +130,10 @@ export const it: Strings = {
     sparkline: 'Pioggia giornaliera negli ultimi 30 giorni'
   },
 
+  year: {
+    rainyDays: n => `${n} giorni di pioggia`
+  },
+
   search: {
     added: name => `${name}: aggiunta`,
     results: n => n === 1 ? '1 risultato' : `${n} risultati`,

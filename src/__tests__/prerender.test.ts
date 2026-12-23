@@ -38,11 +38,11 @@ it('fills every token on every page', () => {
   }
 })
 
-it('writes the ranking and the tables in the language of the page', () => {
+it('writes the ranking and the year in the language of the page', () => {
   expect(prerender(homeEn, 'en')).toContain('London gets less rain than Rome, New York and Sydney.')
   expect(prerender(homeIt, 'it')).toContain('A Londra cade meno pioggia che a Roma, New York e Sydney.')
-  expect(prerender(factsEn, 'en')).toContain('<th scope="row">October</th>')
-  expect(prerender(factsIt, 'it')).toContain('<th scope="row">Ottobre</th>')
+  expect(prerender(factsEn, 'en')).toContain('<span class="year__month">October</span>')
+  expect(prerender(factsIt, 'it')).toContain('<span class="year__month">Ottobre</span>')
 })
 
 it('rejects a token it does not know', () => {

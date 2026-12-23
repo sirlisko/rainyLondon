@@ -138,6 +138,10 @@ export const en = {
     sparkline: 'Daily rainfall over the last 30 days'
   },
 
+  year: {
+    rainyDays: (n: number) => `${n} rainy days`
+  },
+
   search: {
     added: (name: string) => `${name} added`,
     results: (n: number) => `${n} results`,

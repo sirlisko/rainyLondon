@@ -38,6 +38,13 @@
     <p>È la media {{period}}, contando tutti i giorni in cui cade almeno 1 mm di pioggia. Oggi potrebbe essere uno di
       quelli: <a href="/it/">sta piovendo a Londra adesso?</a></p>
 
+    <figure class="year">
+      <ol>
+        {{year}}
+      </ol>
+      <figcaption>Un anno medio a Londra: un pallino al giorno, blu se piove. Mostra quanti giorni piove, non quali.</figcaption>
+    </figure>
+
     <h2>Ma a Londra piove sempre?</h2>
     <p>No, e in totale ne cade meno di quanto si pensi: circa {{amount}} l'anno, meno che a Roma, New York e Sydney.
       Però cade un po' alla volta: in tutte e tre le città i giorni di pioggia sono meno che a Londra. Probabilmente la
@@ -56,16 +63,6 @@
     <h2>Qual è il mese più piovoso a Londra?</h2>
     <p>I mesi in cui cade più pioggia sono {{wettestMonths}}, quello in cui ne cade meno è {{driestMonth}}. Ma una vera
       stagione delle piogge non c'è: ogni mese ha tra i {{fewestMonthlyDays}} e i {{mostMonthlyDays}} giorni di pioggia.</p>
-
-    <table class="facts__table">
-      <caption>Giorni di pioggia e pioggia totale a Londra in un mese medio, {{period}}</caption>
-      <thead>
-        <tr><th scope="col">Mese</th><th scope="col">Giorni di pioggia</th><th scope="col">Pioggia</th></tr>
-      </thead>
-      <tbody>
-        {{monthRows}}
-      </tbody>
-    </table>
 
     <h2>Cosa dicono le stazioni meteo di Londra?</h2>
     <p>Qualche giorno di pioggia in meno. Le medie 1991–2020 del Met Office sono <a href="https://www.metoffice.gov.uk/research/climate/maps-and-data/location-specific-long-term-averages/gcpsvg3nc">112 giorni e 615

@@ -38,6 +38,13 @@
     <p>That's the average for {{period}}, counting every day with at least 1 mm of rain. Today might be one of them:
       <a href="/">is it raining in London right now?</a></p>
 
+    <figure class="year">
+      <ol>
+        {{year}}
+      </ol>
+      <figcaption>An average year in London: one dot per day, blue for rain. It shows how many days are rainy, not which ones.</figcaption>
+    </figure>
+
     <h2>Is London really that rainy?</h2>
     <p>Not if you measure how much falls. London gets about {{amount}} of rain a year, less than Rome, New York and
       Sydney. But it comes a little at a time: all three have fewer rainy days than London. That's probably where the
@@ -56,16 +63,6 @@
     <h2>What is the wettest month in London?</h2>
     <p>{{wettestMonths}} get the most rain on average, and {{driestMonth}} the least. But London has no real rainy season: every
       month has between {{fewestMonthlyDays}} and {{mostMonthlyDays}} rainy days.</p>
-
-    <table class="facts__table">
-      <caption>Rainy days and rainfall in London in an average month, {{period}}</caption>
-      <thead>
-        <tr><th scope="col">Month</th><th scope="col">Rainy days</th><th scope="col">Rainfall</th></tr>
-      </thead>
-      <tbody>
-        {{monthRows}}
-      </tbody>
-    </table>
 
     <h2>What do London's weather stations say?</h2>
     <p>Slightly fewer rainy days. The Met Office averages for 1991–2020 are <a href="https://www.metoffice.gov.uk/research/climate/maps-and-data/location-specific-long-term-averages/gcpsvg3nc">112 days and 615 mm
