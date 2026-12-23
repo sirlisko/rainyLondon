@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import { fillFacts } from './src/facts.ts'
 
 // The hero's giant "No." and its caption render before the fonts would otherwise be
 // discovered (they're referenced from CSS), so preload those two faces.
@@ -9,11 +10,19 @@ export default defineConfig({
     rolldownOptions: {
       input: [
         'index.html',
-        'it/index.html'
+        'it/index.html',
+        'how-often-does-it-rain-in-london/index.html',
+        'it/quanto-piove-a-londra/index.html'
       ]
     }
   },
   plugins: [{
+    name: 'fill-facts',
+    transformIndexHtml: {
+      order: 'pre',
+      handler: html => fillFacts(html, html.includes('<html lang="it">') ? 'it' : 'en')
+    }
+  }, {
     name: 'preload-fonts',
     apply: 'build',
     transformIndexHtml (_html, { bundle }) {

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quanto piove a Londra? Circa {{rainyDays}} giorni l'anno</title>
+  <meta name="description"
+    content="A Londra piove circa {{rainyDays}} giorni l'anno, più o meno uno su tre, ma cadono solo {{amount}} di pioggia: meno che a Roma, New York o Sydney.">
+  <link rel="canonical" href="https://rainylondon.sirlisko.com/it/quanto-piove-a-londra/">
+  <link rel="alternate" hreflang="en" href="https://rainylondon.sirlisko.com/how-often-does-it-rain-in-london/">
+  <link rel="alternate" hreflang="it" href="https://rainylondon.sirlisko.com/it/quanto-piove-a-londra/">
+  <link rel="alternate" hreflang="x-default" href="https://rainylondon.sirlisko.com/how-often-does-it-rain-in-london/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Quanto piove a Londra? Circa {{rainyDays}} giorni l'anno">
+  <meta property="og:description"
+    content="A Londra piove circa {{rainyDays}} giorni l'anno, più o meno uno su tre, ma cadono solo {{amount}} di pioggia: meno che a Roma, New York o Sydney.">
+  <meta property="og:url" content="https://rainylondon.sirlisko.com/it/quanto-piove-a-londra/">
+  <meta property="og:image" content="https://rainylondon.sirlisko.com/og-it.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt"
+    content="Sta piovendo a Londra? Probabilmente no. A Londra cadono in media 671 mm di pioggia l'anno, meno che a Sydney, Roma e New York.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#e8ebee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/src/facts.css">
+</head>
+
+<body>
+  <main class="facts">
+    <a class="facts__brand" href="/it/">Rainy London?</a>
+
+    <h1>Quanto piove a Londra?</h1>
+    <p class="facts__answer">Circa <strong>{{rainyDays}} giorni l'anno</strong>, più o meno uno su tre. Gli altri {{dryDays}} sono asciutti.</p>
+    <p>È la media {{period}}, contando tutti i giorni in cui cade almeno 1 mm di pioggia. Oggi potrebbe essere uno di
+      quelli: <a href="/it/">sta piovendo a Londra adesso?</a></p>
+
+    <h2>Ma a Londra piove sempre?</h2>
+    <p>No, e in totale ne cade meno di quanto si pensi: circa {{amount}} l'anno, meno che a Roma, New York e Sydney.
+      Però cade un po' alla volta: in tutte e tre le città i giorni di pioggia sono meno che a Londra. Probabilmente la
+      fama viene da lì. Non piove tanto, piove spesso.</p>
+
+    <table class="facts__table">
+      <caption>Giorni di pioggia e pioggia totale in un anno medio, {{period}}, dal minor numero di giorni al maggiore</caption>
+      <thead>
+        <tr><th scope="col">Località</th><th scope="col">Giorni di pioggia l'anno</th><th scope="col">Pioggia l'anno</th></tr>
+      </thead>
+      <tbody>
+        {{rows}}
+      </tbody>
+    </table>
+
+    <h2>Cosa dicono le stazioni meteo di Londra?</h2>
+    <p>Qualche giorno di pioggia in meno. Le medie 1991–2020 del Met Office sono <a href="https://www.metoffice.gov.uk/research/climate/maps-and-data/location-specific-long-term-averages/gcpsvg3nc">112 giorni e 615
+        mm a Heathrow</a>, e <a href="https://www.metoffice.gov.uk/research/climate/maps-and-data/location-specific-long-term-averages/gcpvj0v07">120 giorni e 722 mm a Hampstead</a>.</p>
+    <p>I numeri di questa pagina vengono dalla rianalisi ERA5, tramite <a href="https://open-meteo.com/">Open-Meteo</a>:
+      ricostruisce il meteo del passato su una griglia di celle larghe diversi chilometri, invece di leggere un solo
+      pluviometro, quindi può contare qualche giorno di pioggia leggera in più. In compenso misura tutte le città allo
+      stesso modo.</p>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__line"><a href="https://open-meteo.com/">Dati meteo di Open-Meteo.com</a> (CC BY 4.0) · Fatto da <a
+        href="https://sirlisko.com">sirlisko</a>, che viene dal Lago&nbsp;Maggiore.</p>
+    <p class="footer__line">In italiano, così posso finalmente provare a convincere mia mamma. C'è anche <a href="/how-often-does-it-rain-in-london/" hreflang="en" lang="en">in English</a>.</p>
+  </footer>
+</body>
+
+</html>

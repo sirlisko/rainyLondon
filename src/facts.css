@@ -1,0 +1,41 @@
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import './styles.css';
+
+.facts { padding: var(--gutter) 0 clamp(3rem, 7vw, 5rem); }
+
+.facts__brand {
+  font: italic 400 1.35rem/1 var(--serif);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.facts h1 {
+  margin: clamp(2.5rem, 7vw, 5rem) 0 0;
+  max-width: 18ch;
+  font: 400 clamp(2.5rem, 6.5vw, 5rem)/1.04 var(--serif);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.facts h2 {
+  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+  font: 400 clamp(1.625rem, 3.2vw, 2.25rem)/1.15 var(--serif);
+  text-wrap: balance;
+}
+
+.facts p { margin: 1rem 0 0; max-width: 62ch; font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
+.facts .facts__answer { font-size: clamp(1.125rem, 2vw, 1.375rem); }
+
+.facts__table { margin-top: 1.75rem; width: min(100%, 44rem); border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.facts__table caption { padding-bottom: 0.75rem; text-align: left; font-size: 0.875rem; color: var(--muted); }
+.facts__table :is(th, td) { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); text-align: right; }
+.facts__table td { white-space: nowrap; }
+.facts__table :is(th, td):first-child { text-align: left; }
+.facts__table thead th { font-size: 0.8125rem; font-weight: 500; color: var(--muted); vertical-align: bottom; }
+.facts__table tbody th { font: 400 1.375rem/1.1 var(--serif); }
+.facts__london { background: var(--london); }
+.facts__table .facts__london th { font-style: italic; }
