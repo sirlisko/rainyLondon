@@ -5,6 +5,14 @@ import { defineConfig } from 'vite'
 const PRELOAD = ['instrument-serif-latin-400-normal', 'inter-latin-400-normal']
 
 export default defineConfig({
+  build: {
+    rolldownOptions: {
+      input: [
+        'index.html',
+        'it/index.html'
+      ]
+    }
+  },
   plugins: [{
     name: 'preload-fonts',
     apply: 'build',

@@ -1,0 +1,41 @@
+// The built-in cities, plus the names IP geolocation gives in English to visitors in Italy.
+export const places: Record<string, string> = {
+  London: 'Londra',
+  'Lake Maggiore': 'Lago Maggiore',
+  Rome: 'Roma',
+  Milan: 'Milano',
+  Paris: 'Parigi',
+  Barcelona: 'Barcellona',
+  Dublin: 'Dublino',
+  Cairo: 'Il Cairo',
+
+  'United Kingdom': 'Regno Unito',
+  Italy: 'Italia',
+  France: 'Francia',
+  Ireland: 'Irlanda',
+  Norway: 'Norvegia',
+  'United States': 'Stati Uniti',
+  Brazil: 'Brasile',
+  Japan: 'Giappone',
+  Egypt: 'Egitto',
+
+  Turin: 'Torino',
+  Genoa: 'Genova',
+  Venice: 'Venezia',
+  Padua: 'Padova',
+  Mantua: 'Mantova',
+  Florence: 'Firenze',
+  Leghorn: 'Livorno',
+  Naples: 'Napoli',
+  Syracuse: 'Siracusa',
+
+  'Aosta Valley': "Valle d'Aosta",
+  Piedmont: 'Piemonte',
+  Lombardy: 'Lombardia',
+  Tuscany: 'Toscana',
+  Latium: 'Lazio',
+  'The Marches': 'Marche',
+  Apulia: 'Puglia',
+  Sicily: 'Sicilia',
+  Sardinia: 'Sardegna'
+}

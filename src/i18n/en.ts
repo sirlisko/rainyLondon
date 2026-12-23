@@ -1,4 +1,4 @@
-import type { Outlook } from '../weather'
+import type { Outlook } from '../weather.ts'
 
 function ordinal (n: number): string {
   const s = ['th', 'st', 'nd', 'rd']
