@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite'
-import { fillFacts } from './src/facts.ts'
+import { prerender } from './src/prerender.ts'
 
 const SITE_URL = 'https://rainylondon.sirlisko.com/'
 const PAGES = ['', 'it/', 'how-often-does-it-rain-in-london/', 'it/quanto-piove-a-londra/']
@@ -15,10 +15,10 @@ export default defineConfig({
     }
   },
   plugins: [{
-    name: 'fill-facts',
+    name: 'prerender',
     transformIndexHtml: {
       order: 'pre',
-      handler: html => fillFacts(html, html.includes('<html lang="it">') ? 'it' : 'en')
+      handler: html => prerender(html, html.includes('<html lang="it">') ? 'it' : 'en')
     }
   }, {
     name: 'sitemap',

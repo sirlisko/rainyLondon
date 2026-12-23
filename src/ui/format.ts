@@ -32,12 +32,10 @@ const list = new Intl.ListFormat(t.locale, { type: 'conjunction' })
 
 export const joinNames = (names: string[]): string => list.format(names)
 
-export const decimal = (n: number): string => oneDecimal.format(n)
-
 export const rainUnit = (): string => units === 'metric' ? 'mm' : 'in'
 
 export const rainValue = (mm: number): string =>
-  units === 'metric' ? whole.format(Math.round(mm)) : decimal(mm / 25.4)
+  units === 'metric' ? whole.format(Math.round(mm)) : oneDecimal.format(mm / 25.4)
 
 export const rain = (mm: number): string => `${rainValue(mm)} ${rainUnit()}`
 

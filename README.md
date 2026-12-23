@@ -15,7 +15,7 @@ npm run dev
 
 `npm test` runs the unit tests (Vitest); `npm run build` type-checks and outputs a static site to `dist/`. Netlify runs both.
 
-Each page has its own `index.html`, with its text written in it. Text that depends on live data is in `src/i18n/`, one file per language, chosen by the page's `lang`. The `{{tokens}}` in the static pages are filled at build time from `src/data/climate.json` (`src/facts.ts`), and the tests check that the claims made around them still hold.
+Each page has its own `index.html`, with its text written in it. Text that depends on live data is in `src/i18n/`, one file per language, chosen by the page's `lang`. The `{{tokens}}` in the pages are filled at build time from `src/data/climate.json` (`src/prerender.ts`), and the tests check that the claims made around them still hold.
 
 Deployed on Netlify at https://rainylondon.sirlisko.com. The "near you" card comes from a Netlify Edge Function (`netlify/edge-functions/geo.ts`) using Netlify's IP geolocation; it only works under `netlify dev` or when deployed, and the page simply skips that card elsewhere.
 

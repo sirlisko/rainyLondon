@@ -2,7 +2,7 @@ import type { Current } from '../api'
 import { LONDON } from '../cities'
 import { AHEAD_HOURS, describe, isRaining, type HourAhead, type Outlook } from '../weather'
 import { placeName, t } from '../i18n'
-import { rivalsBeaten } from './climate'
+import { rivalsBeaten } from './ranking'
 import { icon } from './icons'
 import { clock, esc, joinNames, temp, tempUnit } from './format'
 

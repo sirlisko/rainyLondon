@@ -55,7 +55,7 @@
   </section>
 
   <main id="evidence">
-    <section class="climate"></section>
+    <section class="climate">{{ranking}}</section>
 
     <section class="league">
       <header class="league__head">
@@ -92,16 +92,16 @@
         partire dalle osservazioni, su una griglia di celle larghe diversi chilometri, invece di leggere un solo
         pluviometro. Così tutte le città si possono confrontare tra loro, ma i numeri possono essere diversi dalle medie
         delle stazioni meteo che trovi altrove.</p>
-      <p>La differenza più grande è quella di Sydney: qui sono <span data-climate-mm="Sydney"></span> l'anno, contro i <a
+      <p>La differenza più grande è quella di Sydney: qui sono <span data-climate-mm="Sydney">{{sydneyMm}}</span> l'anno, contro i <a
           href="https://www.bom.gov.au/climate/current/annual/nsw/sydney.shtml">1213 mm di Observatory Hill</a>. A Londra
         la stazione di St James's Park registra <a href="https://en.wikipedia.org/wiki/Climate_of_London">circa 628
-          mm</a>, poco meno dei <span data-climate-mm="London"></span> di questa pagina. Il risultato non cambia: anche
+          mm</a>, poco meno dei <span data-climate-mm="London">{{londonMm}}</span> di questa pagina. Il risultato non cambia: anche
         secondo le stazioni, a Londra cade meno pioggia che a Roma, New York e Sydney.</p>
       <p>Un giorno asciutto è un giorno con meno di 1 mm di pioggia, il contrario della definizione meteorologica di
         giorno di pioggia.</p>
     </details>
     <p class="footer__line">Dati veri, niente leggende. La classifica va <span class="footer__period nowrap"></span> (i dati sulla pioggia diventano definitivi dopo circa una settimana), le medie annuali coprono il <span
-        class="nowrap" data-climate-period></span>. Le condizioni attuali si aggiornano ogni 15 minuti.</p>
+        class="nowrap">{{period}}</span>. Le condizioni attuali si aggiornano ogni 15 minuti.</p>
     <p class="footer__line"><a href="https://open-meteo.com/">Dati meteo di Open-Meteo.com</a> (CC BY 4.0) · Fatto da <a
         href="https://sirlisko.com">sirlisko</a>, che viene dal Lago&nbsp;Maggiore.</p>
     <p class="footer__line"><a href="/it/quanto-piove-a-londra/">Quanto piove a Londra?</a></p>
